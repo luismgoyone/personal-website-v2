@@ -13,7 +13,7 @@ export function SiteFooter({ children }: { children?: React.ReactNode }) {
   ];
 
   return (
-    <Row as="footer" label={`© ${new Date().getFullYear()}`} className="mt-22 border-t border-line pt-6">
+    <Row as="footer" label={`© ${new Date().getFullYear()}`} className="mt-28">
       <div className="flex flex-wrap justify-between gap-3 text-sm">
         <span className="flex flex-wrap gap-x-5 gap-y-2">
           {children}
@@ -28,7 +28,7 @@ export function SiteFooter({ children }: { children?: React.ReactNode }) {
             </a>
           ))}
         </span>
-        <span className="meta">Next.js · Geist · GitHub Pages</span>
+        <span className="meta">Built with Next.js, hosted on GitHub Pages</span>
       </div>
     </Row>
   );

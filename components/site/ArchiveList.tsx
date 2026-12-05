@@ -54,10 +54,10 @@ export function ArchiveList({
                 aria-pressed={on}
                 onClick={() => setActive(f.id)}
                 className={cn(
-                  "min-h-9 rounded-full border px-3 text-[13px] font-medium transition-colors",
+                  "min-h-10 px-3.5 text-[14px] font-medium transition-colors",
                   on
-                    ? "border-foreground bg-foreground text-background"
-                    : "border-line bg-surface text-body hover:border-faint",
+                    ? "bg-foreground text-background"
+                    : "bg-surface text-body hover:bg-chip",
                 )}
               >
                 {f.label} <span className={on ? "opacity-70" : "text-faint"}>{count}</span>
@@ -74,7 +74,7 @@ export function ArchiveList({
               {shown
                 .filter((p) => (p.year ?? 0) === year)
                 .map((p) => (
-                  <li key={p.title} className="border-t border-hairline py-4 first:border-t-0 sm:first:border-t">
+                  <li key={p.title} className="py-4">
                     <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1">
                       <h2 className="font-medium">
                         {pages[p.title] ? (
@@ -85,7 +85,7 @@ export function ArchiveList({
                           p.title
                         )}
                       </h2>
-                      <span className="flex gap-4 font-mono text-[13px]">
+                      <span className="flex gap-4 text-[14px]">
                         {p.url && p.url !== "#" && !p.url.startsWith("https://github.com/") && (
                           <a href={p.url} target="_blank" rel="noopener noreferrer" className="text-muted transition-colors hover:text-accent" aria-label={`${p.title} site (opens in new tab)`}>
                             site ↗

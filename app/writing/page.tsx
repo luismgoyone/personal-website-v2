@@ -28,7 +28,7 @@ export default function WritingPage() {
             ) : (
               <ul>
                 {posts.map((post) => (
-                  <li key={post.slug} className="border-t border-hairline py-4 first:border-t-0">
+                  <li key={post.slug} className="py-4">
                     <Link href={`/writing/${post.slug}`} className="group block">
                       <span className="flex flex-wrap justify-between gap-x-4">
                         <span className="font-medium group-hover:text-accent">

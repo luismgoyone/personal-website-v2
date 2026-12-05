@@ -50,7 +50,7 @@ export function ProjectDemo({ name, label }: { name: string; label: string }) {
         type="button"
         onClick={open}
         aria-label={`Watch full size: ${label}`}
-        className="group relative mt-1 mb-3 block w-full cursor-zoom-in overflow-hidden rounded-lg border border-line bg-surface"
+        className="group relative mt-1 mb-3 block w-full cursor-zoom-in overflow-hidden bg-surface"
       >
         <video
           ref={inline}
@@ -65,7 +65,7 @@ export function ProjectDemo({ name, label }: { name: string; label: string }) {
           aria-hidden
           className="block h-auto w-full"
         />
-        <span className="absolute right-2.5 bottom-2.5 rounded-md bg-black/70 px-2 py-1 font-mono text-xs text-white opacity-90 transition-opacity group-hover:opacity-100">
+        <span className="absolute right-2.5 bottom-2.5 bg-black/75 px-2.5 py-1.5 text-[13px] text-white opacity-90 transition-opacity group-hover:opacity-100">
           ⤢ Watch full size
         </span>
       </button>
@@ -89,12 +89,12 @@ export function ProjectDemo({ name, label }: { name: string; label: string }) {
           playsInline
           controls
           preload="none"
-          className="block h-auto max-h-[88vh] w-full rounded-lg"
+          className="block h-auto max-h-[88vh] w-full"
         />
         <button
           type="button"
           onClick={() => dialog.current?.close()}
-          className="mt-3 ml-auto block rounded-md px-2 py-1 font-mono text-sm text-white/80 hover:text-white"
+          className="mt-3 ml-auto block px-2 py-1 text-sm text-white/80 hover:text-white"
         >
           Close (Esc)
         </button>

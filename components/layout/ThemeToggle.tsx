@@ -11,7 +11,7 @@ export function ThemeToggle() {
       type="button"
       onClick={() => setTheme(resolvedTheme === "dark" ? "light" : "dark")}
       aria-label="Toggle theme"
-      className="inline-flex size-11 items-center justify-center rounded-[10px] border border-line bg-surface text-foreground transition-colors hover:border-faint"
+      className="inline-flex size-11 items-center justify-center bg-surface text-foreground transition-colors hover:bg-chip"
     >
       {/* Both icons render; CSS picks one so the server HTML matches either theme. */}
       <Moon className="size-4 dark:hidden" aria-hidden="true" />
