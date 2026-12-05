@@ -13,7 +13,7 @@ export function SiteHeader({ current }: { current?: "writing" | "archive" }) {
 
   return (
     <header className="flex flex-wrap items-center justify-between gap-3">
-      <Link href="/" className="flex items-center gap-3 font-semibold">
+      <Link href="/" className="flex items-center gap-2.5 text-[17px] font-semibold tracking-[-0.01em]">
         {/* The site icon's mark, without its tile. */}
         <svg aria-hidden="true" viewBox="78 78 356 356" className="size-[18px] text-accent">
           <g fill="none" stroke="currentColor" strokeWidth="56">
@@ -23,7 +23,7 @@ export function SiteHeader({ current }: { current?: "writing" | "archive" }) {
         </svg>
         {personalInfo.shortName}
       </Link>
-      <nav aria-label="Primary" className="flex items-center gap-5 text-sm">
+      <nav aria-label="Primary" className="flex items-center gap-5 text-[15px]">
         {hasPosts && (
           <Link href="/writing" className={navClass("writing")} aria-current={current === "writing" ? "page" : undefined}>
             Writing

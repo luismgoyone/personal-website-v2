@@ -1,9 +1,7 @@
 import Link from "next/link";
-import { PipelineSwitch } from "@/components/site/PipelineSwitch";
-import { Row } from "@/components/site/Row";
-import { SiteFooter } from "@/components/site/SiteFooter";
+import { HomeStage, type StageProject, type StageStep } from "@/components/site/HomeStage";
 import { SiteHeader } from "@/components/site/SiteHeader";
-import { availability, experiences, now, personalInfo, projects, socialLinks, testimonials } from "@/lib/data";
+import { availability, experiences, projects, socialLinks } from "@/lib/data";
 import { formatDate, getPosts } from "@/lib/posts";
 import { hasProjectPage, projectSlug } from "@/lib/project-pages";
 
@@ -11,215 +9,248 @@ const basePath = process.env.NEXT_PUBLIC_BASE_PATH ?? "";
 const HOME_PROJECT_LIMIT = 4;
 
 // Featured projects, in lib/data.ts order; the rest live in the archive.
-const featuredProjects = projects.filter((p) => p.featured).slice(0, HOME_PROJECT_LIMIT);
+const featured = projects.filter((p) => p.featured && p.demo).slice(0, HOME_PROJECT_LIMIT);
 const linkedIn = socialLinks.find((l) => l.platform === "LinkedIn");
-const chief = experiences.find((e) => e.company.startsWith("Chief"));
+const github = socialLinks.find((l) => l.platform === "GitHub");
 
-function projectHref(title: string) {
-  const p = projects.find((x) => x.title === title);
-  return p?.url ?? p?.repo;
-}
+const stageProjects: StageProject[] = featured.map((p) => ({
+  key: p.demo!,
+  name: p.title,
+  stack: p.tech.slice(0, 3).join(", "),
+}));
+
+// The Chief setup, told in four steps. The fixed half lights each one up.
+const steps: (StageStep & { body: string })[] = [
+  {
+    name: "Scope",
+    note: "Questions for the ticket's owner",
+    body: "Before any code, a scoping command reads the ticket and its screenshots and asks the owner what's unclear. The answers go back on the ticket as a brief.",
+  },
+  {
+    name: "Build",
+    note: "Its own worktree, its own plan",
+    body: "A planner, a coder and a tester pick it up in a separate worktree. The coder only builds what the plan says, so I can run a few tickets at once.",
+  },
+  {
+    name: "Check",
+    note: "The real app, on video",
+    body: "Every UI change gets driven in a real browser with Playwright, and the run is recorded. The video goes on the pull request, so a reviewer can watch it work.",
+  },
+  {
+    name: "Merge",
+    note: "I read every diff",
+    body: "Nothing merges without me. I read the diff, fix or push back, and merge it myself.",
+  },
+];
+
+const sites: Record<string, string> = Object.fromEntries(
+  featured.map((p) => [p.demo!, p.url!.replace(/^https?:\/\//, "")]),
+);
 
 export default function HomePage() {
   const posts = getPosts();
   const pipelinePost = posts.find((p) => p.slug === "agent-pipeline");
 
   return (
-    <div className="px-5">
-      <div className="mx-auto max-w-[860px] pt-12 pb-16 sm:pt-18">
-        <SiteHeader />
-
-        <main>
-          <Row label={<>{personalInfo.title}<br />{personalInfo.location}</>} className="mt-16 sm:mt-22">
-            <h1 className="mb-5 text-[26px] leading-tight font-semibold tracking-[-0.015em] text-balance sm:text-[32px]">
-              {personalInfo.tagline}
-            </h1>
-            <p className="mb-3.5 leading-relaxed text-body">
-              Part-time at{" "}
-              <a href={chief?.companyUrl} target="_blank" rel="noopener noreferrer" className="link text-foreground">
-                Chief
+    <HomeStage projects={stageProjects} steps={steps} header={<SiteHeader />}>
+      <section data-stage="me" className="flex flex-col pt-8 pb-8 md:min-h-[calc(100svh-84px)] md:pb-16">
+        <div className="md:my-auto" data-rise>
+          <h1 className="max-w-[12ch] text-[clamp(42px,5.6vw,92px)] leading-[0.95] font-semibold tracking-[-0.04em]">
+            I build and ship web apps.
+          </h1>
+          <p className="mt-5 max-w-[44ch] text-[18px] leading-relaxed md:mt-8 md:text-[19px]">
+            Software engineer in the Philippines, working remotely. Mostly React and TypeScript, and Go since this year.
+          </p>
+          <div className="mt-7 flex flex-wrap items-center gap-6 md:mt-9">
+            {linkedIn && (
+              <a href={linkedIn.href} target="_blank" rel="noopener noreferrer" className="btn">
+                Message me
               </a>
-              , where I merged{" "}
-              <strong className="font-semibold text-foreground">149 pull requests in my first three months</strong>, a
-              quarter of the team&apos;s human-authored merges, with a Claude Code setup I built. Full-time at 24metrics,
-              where I went from hand-coding the React front end to shipping front end and Go API changes together with
-              agents, and writing the specs and docs for what I build. Before that, two and a half years at Booky shipping React features used by
-              millions.
-            </p>
-            <p className="leading-relaxed text-body">The agents write most of the code. I read every diff before it ships.</p>
-          </Row>
-
-          <Row label="How a ticket ships">
-            <PipelineSwitch
-              captions={{
-                chief: (
-                  <>
-                    I wrote all of these myself. They run across Chief&apos;s web app, desktop app, shared TypeScript and
-                    Go backend.
-                    {pipelinePost && (
-                      <>
-                        {" "}
-                        <Link href={`/writing/${pipelinePost.slug}`} className="link text-foreground">
-                          Read how it works →
-                        </Link>
-                      </>
-                    )}
-                  </>
-                ),
-                "24metrics": (
-                  <>
-                    Leaner than the Chief setup: one developer agent, and I run tickets in parallel by hand. Built in
-                    Cursor for 24metrics&apos; React front end and Go API.
-                  </>
-                ),
-              }}
-            />
-          </Row>
-
-          <Row label="Projects" id="projects">
-            <ul>
-              {featuredProjects.map((p) => {
-                const row = (
-                  <>
-                    <span>
-                      <span className="font-medium group-hover:text-accent">{p.title}</span>
-                      <span className="text-muted"> · {p.summary ?? p.description}</span>
-                    </span>
-                    <span className="meta shrink-0">{p.year}</span>
-                  </>
-                );
-                const rowClass = "group flex justify-between gap-4 py-2.5";
-                return (
-                  <li key={p.title}>
-                    {hasProjectPage(p) ? (
-                      <Link href={`/projects/${projectSlug(p)}`} className={rowClass}>
-                        {row}
-                      </Link>
-                    ) : (
-                      <a href={p.url ?? p.repo} target="_blank" rel="noopener noreferrer" className={rowClass}>
-                        {row}
-                      </a>
-                    )}
-                  </li>
-                );
-              })}
-            </ul>
-            <Link href="/archive" className="mt-2 inline-block text-sm text-muted transition-colors hover:text-foreground">
-              Everything else in the archive →
-            </Link>
-          </Row>
-
-          {posts.length > 0 && (
-            <Row label="Writing">
-              <ul>
-                {posts.map((post) => (
-                  <li key={post.slug}>
-                    <Link href={`/writing/${post.slug}`} className="group flex justify-between gap-4 py-2.5">
-                      <span className="font-medium group-hover:text-accent">
-                        {post.title}
-                        {post.draft && <span className="meta"> · draft</span>}
-                      </span>
-                      <span className="meta shrink-0">{formatDate(post.date)}</span>
-                    </Link>
-                  </li>
-                ))}
-              </ul>
-            </Row>
-          )}
-
-          <Row label="Experience" id="experience">
-            <ul className="flex flex-col gap-7">
-              {experiences.map((exp) => (
-                <li key={exp.company}>
-                  <div className="flex flex-wrap justify-between gap-x-4 gap-y-0.5">
-                    <h3 className="font-medium">
-                      {exp.company.replace(/ \(.*\)$/, "")}{" "}
-                      <span className="font-normal text-muted">· {exp.role}</span>
-                    </h3>
-                    <span className="meta">{exp.period}</span>
-                  </div>
-                  <p className="mt-1 leading-relaxed text-body">{exp.summary}</p>
-                  {exp.tech && exp.tech.length > 0 && (
-                    <ul aria-label="Tech" className="mt-2.5 flex flex-wrap gap-1.5">
-                      {exp.tech.map((t) => (
-                        <li key={t} className="rounded-[5px] bg-chip px-[7px] py-[5px] font-mono text-xs leading-none text-muted">
-                          {t}
-                        </li>
-                      ))}
-                    </ul>
-                  )}
-                </li>
-              ))}
-            </ul>
+            )}
             <a
               href={`${basePath}/Luis_Goyone_Resume.pdf`}
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-7 inline-block text-sm text-muted transition-colors hover:text-foreground"
+              className="link text-[17px] font-medium"
             >
-              Full resume (PDF) →
+              Resume (PDF)
             </a>
-          </Row>
+          </div>
+        </div>
+      </section>
 
-          {testimonials.length > 0 && (
-            <Row label="Kind words">
-              <div className="flex flex-col gap-8">
-                {testimonials.map((t) => (
-                  <blockquote key={t.name}>
-                    <p className="mb-1.5 text-lg leading-normal">&ldquo;{t.quote}&rdquo;</p>
-                    <footer className="meta">
-                      {t.name}, {t.role} at {t.company}
-                    </footer>
-                  </blockquote>
-                ))}
-              </div>
-            </Row>
-          )}
-
-          {now.items.length > 0 && (
-            <Row label={<>Now<br /><span className="text-tree">{now.updated}</span></>}>
-              <ul className="list-disc space-y-1 pl-[18px] text-body">
-                {now.items.map((item) => (
-                  <li key={item}>{item}</li>
-                ))}
-              </ul>
-            </Row>
-          )}
-
-          <Row label="Available for">
-            <p className="leading-relaxed text-body">
-              {availability.intro}{" "}
-              {availability.services.map((s, i) => {
-                const href = s.example ? projectHref(s.example) : undefined;
-                const sep = i === availability.services.length - 1 ? ". " : i === availability.services.length - 2 ? ", and " : ", ";
-                return (
-                  <span key={s.label}>
-                    {s.label}
-                    {href && (
-                      <>
-                        {" ("}
-                        <a href={href} target="_blank" rel="noopener noreferrer" className="link text-foreground">
-                          like {s.example}
-                        </a>
-                        {")"}
-                      </>
+      <main>
+        <section id="work" data-stage="work" className="pt-24 md:pt-40">
+          <h2 className="text-[clamp(30px,2.6vw,40px)] leading-tight font-semibold tracking-[-0.03em]" data-rise>
+            <span>Built this year, all live</span>
+          </h2>
+          <ul className="mt-10 flex flex-col gap-12 md:gap-6" data-rise>
+            {featured.map((p) => {
+              const page = hasProjectPage(p) ? `/projects/${projectSlug(p)}` : undefined;
+              return (
+                <li key={p.title}>
+                  {/* Phones have no fixed half, so each project brings its own picture. */}
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={`${basePath}/demos/${p.demo}.jpg`}
+                    alt={`${p.title}, a screen from the app`}
+                    loading="lazy"
+                    className="mb-4 block aspect-[16/10] w-full object-cover object-left-top md:hidden"
+                  />
+                  <a
+                    href={p.url}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    data-key={p.demo}
+                    aria-current={p === featured[0]}
+                    className="group block py-1 text-[clamp(26px,2.9vw,46px)] leading-[1.05] font-semibold tracking-[-0.035em] break-words transition-colors md:text-foreground/35 md:aria-[current=true]:text-foreground md:hover:text-foreground"
+                  >
+                    {sites[p.demo!]}
+                  </a>
+                  <p className="mt-2 max-w-[52ch] text-[17px] leading-relaxed">
+                    {p.summary ?? p.description}{" "}
+                    {page && (
+                      <Link href={page} className="link font-medium whitespace-nowrap">
+                        How I built it
+                      </Link>
                     )}
-                    {sep}
-                  </span>
-                );
-              })}
-              {linkedIn && (
-                <a href={linkedIn.href} target="_blank" rel="noopener noreferrer" className="link text-foreground">
-                  Message me on LinkedIn
-                </a>
-              )}
-              .
-            </p>
-          </Row>
-        </main>
+                  </p>
+                </li>
+              );
+            })}
+          </ul>
+          <p className="mt-12 text-[17px]">
+            <Link href="/archive" className="link font-medium">
+              Older projects and experiments
+            </Link>
+          </p>
+        </section>
 
-        <SiteFooter />
-      </div>
-    </div>
+        <section id="how" data-stage="pipe" className="pt-32 md:pt-48">
+          <div data-rise>
+            <h2 className="text-[clamp(30px,2.6vw,40px)] leading-tight font-semibold tracking-[-0.03em]">
+              How a ticket ships at Chief
+            </h2>
+            <p className="mt-6 max-w-[56ch] text-[19px] leading-relaxed">
+              Chief is part-time, and the codebase is wide: a web app, a desktop app, shared TypeScript and a Go
+              backend. So I wrote a set of Claude Code commands and agents that take a Linear ticket to a pull
+              request. In my first three months I merged 149 of them, about a quarter of the team&apos;s
+              human-authored merges and the second-most on the team.
+            </p>
+          </div>
+          <ol className="mt-16 flex flex-col gap-16 md:mt-[24vh] md:gap-[28vh] md:pb-[20vh]">
+            {steps.map((s, i) => (
+              <li key={s.name} data-step={i} data-rise className="max-w-[44ch]">
+                <h3 className="text-[26px] leading-tight font-semibold tracking-[-0.02em]">{s.name}</h3>
+                <p className="mt-3 text-[18px] leading-relaxed">{s.body}</p>
+              </li>
+            ))}
+          </ol>
+          {pipelinePost && (
+            <p className="mt-12 text-[17px] md:mt-0">
+              <Link href={`/writing/${pipelinePost.slug}`} className="link font-medium">
+                The longer story, with everything that broke along the way
+              </Link>
+            </p>
+          )}
+        </section>
+
+        <section id="about" data-stage="place" className="pt-32 md:pt-48">
+          <div data-rise>
+            <h2 className="text-[clamp(30px,2.6vw,40px)] leading-tight font-semibold tracking-[-0.03em]">
+              Where I&apos;ve worked
+            </h2>
+            {/* Phones have no fixed half; the second photo sits in the section instead. */}
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={`${basePath}/place.jpg`}
+              alt="Luis leaning on a pale blue column of an old two-storey house, a pebble path beside him"
+              loading="lazy"
+              className="mt-6 block aspect-[4/5] w-full object-cover object-[50%_62%] md:hidden"
+            />
+            <p className="mt-6 max-w-[56ch] text-[19px] leading-relaxed">
+              I spent two and a half years at Booky building the React web app and React Native mobile app for a food and
+              lifestyle deals platform in the Philippines. Now I&apos;m full-time at 24metrics, an ad fraud platform. I hand-coded its React
+              front end for my first months there, learned Go this year, and now ship both halves of a feature together.
+              I write the specs and docs for what I build. The role is AI Growth, so I also built the skills that draft
+              blog posts and marketing videos, and I run SEO and analytics for the Integr8 site. Part-time I&apos;m at Chief, where I built the iOS
+              and Android apps.
+            </p>
+          </div>
+          <ul className="mt-12 grid gap-x-8 gap-y-6 sm:grid-cols-2" data-rise>
+            {experiences.map((e) => (
+              <li key={e.company}>
+                <span className="block text-[19px] font-semibold">{e.company.replace(/ \(.*\)$/, "")}</span>
+                <span className="block text-[16px] text-muted">
+                  {e.role}, {e.period}
+                </span>
+              </li>
+            ))}
+          </ul>
+        </section>
+
+        {posts.length > 0 && (
+          <section id="writing" data-stage="place" className="pt-32 md:pt-48">
+            <h2 className="text-[clamp(30px,2.6vw,40px)] leading-tight font-semibold tracking-[-0.03em]" data-rise>
+              <span>Writing</span>
+            </h2>
+            <ul className="mt-8 flex flex-col gap-5" data-rise>
+              {posts.map((post) => (
+                <li key={post.slug}>
+                  <Link href={`/writing/${post.slug}`} className="group block">
+                    <span className="block text-[21px] leading-snug font-semibold tracking-[-0.015em] group-hover:text-accent">
+                      {post.title}
+                      {post.draft && " (draft)"}
+                    </span>
+                    <span className="block text-[16px] text-muted">{formatDate(post.date)}</span>
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </section>
+        )}
+
+        <section id="contact" data-stage="place" className="pt-32 pb-24 md:pt-48 md:pb-32">
+          <div data-rise>
+            <h2 className="max-w-[16ch] text-[clamp(36px,3.8vw,60px)] leading-[1] font-semibold tracking-[-0.04em]">
+              Need something built?
+            </h2>
+            <p className="mt-6 max-w-[52ch] text-[19px] leading-relaxed">
+              {availability.intro} AI automations for small businesses, front ends built from Figma, and internal
+              dashboards. LinkedIn is the fastest way to reach me.
+            </p>
+            {linkedIn && (
+              <a href={linkedIn.href} target="_blank" rel="noopener noreferrer" className="btn mt-9">
+                Message me on LinkedIn
+              </a>
+            )}
+          </div>
+        </section>
+      </main>
+
+      <footer className="flex flex-wrap justify-between gap-4 pb-8 text-[15px] text-muted">
+        <span>Luis Goyone, {new Date().getFullYear()}</span>
+        <span className="flex flex-wrap gap-5">
+          {github && (
+            <a href={github.href} target="_blank" rel="noopener noreferrer" className="hover:text-foreground">
+              GitHub
+            </a>
+          )}
+          {linkedIn && (
+            <a href={linkedIn.href} target="_blank" rel="noopener noreferrer" className="hover:text-foreground">
+              LinkedIn
+            </a>
+          )}
+          {posts.length > 0 && (
+            <a href={`${basePath}/feed.xml`} className="hover:text-foreground">
+              RSS
+            </a>
+          )}
+          <a href={`${basePath}/llms.txt`} className="hover:text-foreground">
+            llms.txt
+          </a>
+        </span>
+      </footer>
+    </HomeStage>
   );
 }

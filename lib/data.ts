@@ -18,7 +18,7 @@ export const personalInfo: PersonalInfo = {
   title: "Software Engineer",
   tagline: "I build web apps, and the AI agents that help me ship them.",
   location: "Philippines · Remote",
-  bio: "I'm a software engineer with 4+ years of experience designing and building scalable web applications. I specialize in React and TypeScript, and I care deeply about clean code, great user experiences, and collaborative development.\n\nCurrently at 24metrics, where I build the React front end and Go API with AI agents, and write the specs and docs for what I build. Part-time, I'm a software engineer at Chief (formerly Storytell), where I run my own Claude Code agent pipeline that takes Linear tickets to review-ready pull requests across web, desktop, and Go backend code. Previously at Booky, where I built features used by millions of users across the Philippines.",
+  bio: "I'm a software engineer with 4+ years of experience designing and building scalable web applications. I specialize in React and TypeScript, and I care deeply about clean code, great user experiences, and collaborative development.\n\nCurrently at 24metrics, where I build the React front end and Go API with AI agents, and write the specs and docs for what I build. Part-time, I'm a software engineer at Chief (formerly Storytell), where I run my own Claude Code agent pipeline that takes Linear tickets to review-ready pull requests across web, desktop, and Go backend code. Previously at Booky, where I built the React web and React Native mobile apps for a food and lifestyle deals platform in the Philippines.",
 };
 
 export const experiences: Experience[] = [
@@ -33,7 +33,7 @@ export const experiences: Experience[] = [
     period: "Jun 2026 – Present",
     current: true,
     description: [
-      "Merged 149 pull requests in my first three months, 25% of the engineering team's human-authored merges.",
+      "Merged 149 pull requests in my first three months, 25% of the engineering team's human-authored merges and the second-most on the team.",
       "Designed and run my own Claude Code pipeline (planner, coder and tester subagents, plus slash commands and skills for scoping, review, browser verification, video proof and review follow-up) that takes Linear tickets to review-ready pull requests across the web app, native desktop app, shared TypeScript libraries, and Go backend.",
       "Every UI change is verified in a real browser with Playwright and recorded as video.",
       "Built native iOS (SwiftUI) and Android (Jetpack Compose) versions of the desktop app.",
@@ -45,33 +45,37 @@ export const experiences: Experience[] = [
     company: "24metrics",
     companyDescription:
       "Ad fraud protection platform that helps businesses ensure genuine, high-quality traffic.",
-    role: "Software Engineer",
+    role: "Software Engineer, AI Growth",
     period: "Mar 2025 – Present",
     summary:
-      "Ad fraud protection platform. Started out hand-coding the front end. Now I build front end and Go back end together with agents, and I write the specs and docs too.",
+      "Ad fraud protection platform. Started out hand-coding the front end. Now I build front end and Go back end together with agents, write the specs and docs, and build the AI content pipelines for growth.",
     current: true,
     description: [
       "Hand-coded the React and TypeScript front end from Figma for my first five months, then spent six months building and launching the company's WordPress site with Elementor, WP Rocket and custom PHP snippets.",
       "Started coding with AI in early 2026, first with Gemini as an assistant, then shipping in Cursor with Claude for review and the harder tasks.",
       "Learned Go in Q3 2026. Now I ship front end and back end changes together, and agents write most of the code.",
       "Designed the front end and back end specs for two customer-facing features and wrote their documentation.",
-      "Wrote Cursor skills that create Linear tickets and carry them out to a draft PR with screenshots, plus a developer agent whose rules come from real review comments.",
+      "Built Cursor skills that took a Linear ticket to a draft PR with screenshots, plus a developer agent whose rules came from real review comments.",
+      "Moved the setup to Claude Code in Q3 2026. Each ticket now runs through scoping, developer, tester and reviewer agents, with before and after Playwright screenshots on the PR, and I review every diff.",
       "Built a skill that renders documentation screenshots from the real UI with fictional data, so the docs never need a real customer account.",
+      "Built a Claude Code skill that writes SEO-ready drafts for the Integr8 blog, with FAQ structured data, hero images and diagrams in the site's style, and saves them to Sanity CMS for review.",
+      "Built a content kit and a skill that turns one script into feature and educational videos coded in HyperFrames, for both the Integr8 and 24metrics brands.",
+      "Run SEO and analytics for the Integr8 site: found a bot inflating traffic in PostHog, rewrote titles on zero-click pages, and fixed Ahrefs audit errors.",
     ],
-    tech: ["React", "TypeScript", "Go", "Cursor", "Claude Code", "Figma", "WordPress"],
+    tech: ["React", "TypeScript", "Go", "Claude Code", "Cursor", "Figma", "WordPress"],
   },
   {
     company: "Booky",
     companyDescription:
-      "Deals and discoveries platform connecting consumers with food establishments across the Philippines.",
+      "Food and lifestyle deals platform in the Philippines.",
     role: "Software Engineer",
     period: "Aug 2022 – Feb 2025",
     summary:
-      "Shipped React features for a deals app used by millions in the Philippines, and ran code review across teams.",
+      "Built React web and React Native mobile features for a food and lifestyle deals platform in the Philippines.",
     description: [
-      "I created and delivered scalable React and TypeScript solutions for a platform serving millions, directly boosting user engagement and merchant sales.",
-      "My work spans across multiple products where I maintain high-performance standards and cross-product consistency.",
-      "Beyond feature development, I’ve led major initiatives by centralizing cross-team communication and enforcing rigorous code reviews to ensure our deployments remain stable, secure, and optimized for scale.",
+      "Developed and maintained the React web app and React Native mobile app.",
+      "Owned new user-facing features end to end, from component design to API integration, working with QA, design and backend on a regular release cadence.",
+      "Improved performance and accessibility, cutting load times and fixing WCAG issues across key user flows.",
     ],
     tech: ["React", "React Native", "TypeScript", "Material UI"],
   },
@@ -271,15 +275,6 @@ export const socialLinks: SocialLink[] = [
 ];
 
 // The agent pipeline shown on the home page, one row per stage.
-// The 24metrics setup: Cursor skills and agent, Claude Code as second reviewer.
-export const cursorPipeline: PipelineStep[] = [
-  { agent: "/execute-ticket", does: "ticket and Figma in, draft PR out", output: "pr" },
-  { agent: "developer", does: "implements, checks types and the browser", output: "diff", depth: 1 },
-  { agent: "claude code", does: "reviews the branch, tests it in Playwright", output: "review" },
-  { agent: ".mdc rules", does: "repeat review notes become rules", output: "rules" },
-  { agent: "luis", does: "scope, review, merge", output: "ship", human: true },
-];
-
 export const pipeline: PipelineStep[] = [
   { agent: "/scope", does: "asks the owner, writes a context brief", output: "brief" },
   {

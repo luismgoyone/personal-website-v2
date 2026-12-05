@@ -3,8 +3,8 @@
 @custom-variant dark (&:is(.dark *));
 
 @theme inline {
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-schibsted);
+  --font-mono: ui-monospace, "SF Mono", Menlo, monospace; /* real code only */
   --color-background: var(--background);
   --color-foreground: var(--foreground);
   --color-body: var(--body);
@@ -16,35 +16,41 @@
   --color-chip: var(--chip);
   --color-accent: var(--accent);
   --color-tree: var(--tree);
+  --color-stage: var(--stage);
+  --color-stage-ink: var(--stage-ink);
 }
 
 :root {
-  /* Light: warm off-white paper, near-black ink, the green kept for meaning only */
-  --background: #fbfbf8;
-  --foreground: #1a1c18; /* headings, names */
-  --body: #3b3e36; /* paragraphs */
-  --muted: #5c5f55; /* secondary text, nav */
-  --faint: #6b6e64; /* mono metadata; 4.5:1 on the background */
-  --line: #e3e5dd; /* borders */
-  --hairline: #ecede6; /* list dividers */
-  --surface: #ffffff; /* the pipeline panel, buttons */
-  --chip: #eff0ea;
-  --accent: #1f7a43;
-  --tree: #b4b7ac; /* tree glyphs in the pipeline */
+  /* Taken from the two photos: the teal-grey of the window bars and the house's columns, on a cool white */
+  --background: #eef1f0;
+  --foreground: #1a1d1f; /* headings and running text */
+  --body: #23282a;
+  --muted: #4a5754; /* secondary notes */
+  --faint: #56625f;
+  --line: #d2dad7; /* form fields and code blocks only */
+  --hairline: #e1e7e5;
+  --surface: #e1e7e5; /* one tone step off the ground */
+  --chip: #d9e1de;
+  --accent: #36615b; /* the window bars' teal-grey, deepened: the action, links on hover */
+  --tree: #9aa8a4;
+  --stage: #1a1d1f; /* the fixed half's field */
+  --stage-ink: #e6eaee;
 }
 
 .dark {
-  --background: #121411;
-  --foreground: #eceee7;
-  --body: #bec2b6;
-  --muted: #9a9e92;
-  --faint: #8c9084;
-  --line: #2a2e27;
-  --hairline: #20241e;
-  --surface: #1a1d18;
-  --chip: #20241e;
-  --accent: #5edb8c;
-  --tree: #4a4e45;
+  --background: #111615;
+  --foreground: #e7ecea;
+  --body: #d1d9d6;
+  --muted: #a2aeab;
+  --faint: #94a19d;
+  --line: #2b3533;
+  --hairline: #1c2422;
+  --surface: #1a2120;
+  --chip: #1f2826;
+  --accent: #a7c7bf;
+  --tree: #4c5956;
+  --stage: #0b0f0e;
+  --stage-ink: #e6eaee;
 }
 
 @layer base {
@@ -53,6 +59,11 @@
   }
   html {
     scroll-behavior: smooth;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
   }
   body {
     @apply bg-background text-foreground font-sans antialiased;
@@ -67,9 +78,14 @@
   }
 }
 
-/* Mono metadata: section labels, dates, tech lists */
+/* Secondary notes: dates, labels, tech lists */
 @utility meta {
-  @apply font-mono text-[13px] leading-relaxed text-faint;
+  @apply text-[14px] leading-relaxed text-muted;
+}
+
+/* The one button: square, flat, the ridge blue */
+@utility btn {
+  @apply inline-flex min-h-12 items-center bg-accent px-6 text-[16px] font-medium text-background transition-[transform,background-color] duration-150 hover:bg-foreground active:scale-[0.97];
 }
 
 /* Underlined inline links that pick up the accent on hover */
@@ -108,7 +124,7 @@
     @apply list-decimal;
   }
   .post blockquote {
-    @apply border-l border-line pl-4 text-muted;
+    @apply bg-surface px-5 py-4 text-body;
   }
   .post code {
     @apply rounded bg-chip px-1.5 py-0.5 font-mono text-[14px];
@@ -120,6 +136,56 @@
     @apply bg-transparent p-0;
   }
   .post hr {
-    @apply my-10 border-line;
+    @apply my-10 border-0 h-2 bg-surface;
+  }
+}
+
+/* Section entrances: only things below the fold wait; nothing hides without JS. */
+.rise-wait > * {
+  opacity: 0;
+  transform: translateY(24px);
+}
+.rise-in > * {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 0.7s cubic-bezier(0.2, 0.7, 0.2, 1),
+    transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.rise-in > *:nth-child(2) { transition-delay: 0.07s; }
+.rise-in > *:nth-child(3) { transition-delay: 0.14s; }
+.rise-in > *:nth-child(4) { transition-delay: 0.21s; }
+.rise-in > *:nth-child(n + 5) { transition-delay: 0.28s; }
+
+/* The fixed half: layers cross-fade as sections arrive */
+.stage-layer {
+  position: absolute;
+  inset: 0;
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    opacity 0.45s ease,
+    visibility 0s linear 0.45s;
+}
+.stage-layer[data-on="true"] {
+  opacity: 1;
+  visibility: visible;
+  transition: opacity 0.45s ease;
+}
+.stage-layer img.drift {
+  transform: scale(1.06);
+  transition: transform 6s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.stage-layer[data-on="true"] img.drift {
+  transform: scale(1);
+}
+@media (prefers-reduced-motion: reduce) {
+  .rise-wait > *,
+  .rise-in > * {
+    transform: none;
+  }
+  .stage-layer img.drift {
+    transform: none;
+    transition: none;
   }
 }

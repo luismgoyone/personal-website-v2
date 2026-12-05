@@ -69,7 +69,7 @@ export default async function ProjectPage({ params }: { params: Promise<{ slug: 
               <p className="text-lg leading-relaxed text-muted">{p.summary ?? p.description}</p>
               <ul aria-label="Tech" className="mt-4 flex flex-wrap gap-1.5">
                 {p.tech.map((t) => (
-                  <li key={t} className="rounded-[5px] bg-chip px-[7px] py-[5px] font-mono text-xs leading-none text-muted">
+                  <li key={t} className="bg-chip px-2 py-1.5 text-[13px] leading-none text-muted">
                     {t}
                   </li>
                 ))}
