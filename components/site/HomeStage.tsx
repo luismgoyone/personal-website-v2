@@ -116,8 +116,8 @@ export function HomeStage({
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src={`${basePath}/portrait.jpg`}
-              alt="Luis Goyone smiling in front of an old brick wall with an arched, barred window"
-              className="drift h-full w-full object-cover object-[50%_88%]"
+              alt="Luis Goyone in sunglasses and a black puffer vest, leaning on a riverside railing with the Shanghai skyline behind"
+              className="drift h-full w-full object-cover object-[50%_94%]"
             />
           </div>
 
@@ -125,9 +125,9 @@ export function HomeStage({
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src={`${basePath}/place.jpg`}
-              alt="Luis leaning on a pale blue column of an old two-storey house, a pebble path beside him"
+              alt="Luis giving two thumbs up in front of the castle at Shanghai Disneyland"
               loading="lazy"
-              className="drift h-full w-full object-cover object-[50%_62%]"
+              className="drift h-full w-full object-cover object-[50%_78%]"
             />
           </div>
 
