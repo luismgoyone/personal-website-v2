@@ -18,29 +18,10 @@ export const personalInfo: PersonalInfo = {
   title: "Software Engineer",
   tagline: "I build web apps, and the AI agents that help me ship them.",
   location: "Philippines · Remote",
-  bio: "I'm a software engineer with 4+ years of experience designing and building scalable web applications. I specialize in React and TypeScript, and I care deeply about clean code, great user experiences, and collaborative development.\n\nCurrently at 24metrics, where I build the React front end and Go API with AI agents, and write the specs and docs for what I build. Part-time, I'm a software engineer at Chief (formerly Storytell), where I run my own Claude Code agent pipeline that takes Linear tickets to review-ready pull requests across web, desktop, and Go backend code. Previously at Booky, where I built the React web and React Native mobile apps for a food and lifestyle deals platform in the Philippines.",
+  bio: "I'm a software engineer with 4+ years of experience designing and building scalable web applications. I specialize in React and TypeScript, and I care deeply about clean code, great user experiences, and collaborative development.\n\nCurrently at 24metrics, where I build the React front end and Go API with AI agents, and write the specs and docs for what I build. From June to December 2026 I was also a part-time software engineer at Chief (formerly Storytell), where I ran my own Claude Code agent pipeline that took Linear tickets to review-ready pull requests across web, desktop, and Go backend code. Before that I was at Booky, where I built the React web and React Native mobile apps for a food and lifestyle deals platform in the Philippines.",
 };
 
 export const experiences: Experience[] = [
-  {
-    company: "Chief (formerly Storytell)",
-    companyUrl: "https://chief.bot",
-    companyDescription:
-      "AI meeting assistant that transcribes meetings, summarizes them, and acts on them across tools like Notion, Slack, GitHub, and Linear.",
-    role: "Software Engineer (Part-time)",
-    summary:
-      "Built the Claude Code setup that takes my Linear tickets to review-ready PRs, with a recorded Playwright run on every UI change. Also built the iOS and Android apps.",
-    period: "Jun 2026 – Present",
-    current: true,
-    description: [
-      "Merged 149 pull requests in my first three months, 25% of the engineering team's human-authored merges and the second-most on the team.",
-      "Designed and run my own Claude Code pipeline (planner, coder and tester subagents, plus slash commands and skills for scoping, review, browser verification, video proof and review follow-up) that takes Linear tickets to review-ready pull requests across the web app, native desktop app, shared TypeScript libraries, and Go backend.",
-      "Every UI change is verified in a real browser with Playwright and recorded as video.",
-      "Built native iOS (SwiftUI) and Android (Jetpack Compose) versions of the desktop app.",
-      "Agents draft the code; I own scope, review, and what ships.",
-    ],
-    tech: ["Claude Code", "TypeScript", "SolidJS", "Go", "SwiftUI", "Kotlin", "PostgreSQL", "Playwright"],
-  },
   {
     company: "24metrics",
     companyDescription:
@@ -63,6 +44,24 @@ export const experiences: Experience[] = [
       "Run SEO and analytics for the Integr8 site: found a bot inflating traffic in PostHog, rewrote titles on zero-click pages, and fixed Ahrefs audit errors.",
     ],
     tech: ["React", "TypeScript", "Go", "Claude Code", "Cursor", "Figma", "WordPress"],
+  },
+  {
+    company: "Chief (formerly Storytell)",
+    companyUrl: "https://chief.bot",
+    companyDescription:
+      "AI meeting assistant that transcribes meetings, summarizes them, and acts on them across tools like Notion, Slack, GitHub, and Linear.",
+    role: "Software Engineer (Part-time)",
+    summary:
+      "Built the Claude Code setup that takes my Linear tickets to review-ready PRs, with a recorded Playwright run on every UI change. Also built the iOS and Android apps.",
+    period: "Jun – Dec 2026",
+    description: [
+      "Merged 149 pull requests in my first three months, 25% of the engineering team's human-authored merges and the second-most on the team.",
+      "Designed and ran my own Claude Code pipeline (planner, coder and tester subagents, plus slash commands and skills for scoping, review, browser verification, video proof and review follow-up) that took Linear tickets to review-ready pull requests across the web app, native desktop app, shared TypeScript libraries, and Go backend.",
+      "Every UI change was verified in a real browser with Playwright and recorded as video.",
+      "Built native iOS (SwiftUI) and Android (Jetpack Compose) versions of the desktop app.",
+      "Agents drafted the code; I owned scope, review, and what shipped.",
+    ],
+    tech: ["Claude Code", "TypeScript", "SolidJS", "Go", "SwiftUI", "Kotlin", "PostgreSQL", "Playwright"],
   },
   {
     company: "Booky",

@@ -129,11 +129,11 @@ export default function HomePage() {
         <section id="how" data-stage="pipe" className="pt-32 md:pt-48">
           <div data-rise>
             <h2 className="text-[clamp(30px,2.6vw,40px)] leading-tight font-semibold tracking-[-0.03em]">
-              How a ticket ships at Chief
+              How a ticket shipped at Chief
             </h2>
             <p className="mt-6 max-w-[56ch] text-[19px] leading-relaxed">
-              Chief is part-time, and the codebase is wide: a web app, a desktop app, shared TypeScript and a Go
-              backend. So I wrote a set of Claude Code commands and agents that take a Linear ticket to a pull
+              Chief was part-time, and the codebase was wide: a web app, a desktop app, shared TypeScript and a Go
+              backend. So I wrote a set of Claude Code commands and agents that took a Linear ticket to a pull
               request. In my first three months I merged 149 of them, about a quarter of the team&apos;s
               human-authored merges and the second-most on the team.
             </p>
@@ -173,7 +173,7 @@ export default function HomePage() {
               lifestyle deals platform in the Philippines. Now I&apos;m full-time at 24metrics, an ad fraud platform. I hand-coded its React
               front end for my first months there, learned Go this year, and now ship both halves of a feature together.
               I write the specs and docs for what I build. The role is AI Growth, so I also built the skills that draft
-              blog posts and marketing videos, and I run SEO and analytics for the Integr8 site. Part-time I&apos;m at Chief, where I built the iOS
+              blog posts and marketing videos, and I run SEO and analytics for the Integr8 site. From June to December 2026 I was also part-time at Chief, where I built the iOS
               and Android apps.
             </p>
           </div>
