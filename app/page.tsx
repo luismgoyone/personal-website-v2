@@ -164,9 +164,9 @@ export default function HomePage() {
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img
               src={`${basePath}/place.jpg`}
-              alt="Luis leaning on a pale blue column of an old two-storey house, a pebble path beside him"
+              alt="Luis giving two thumbs up in front of the castle at Shanghai Disneyland"
               loading="lazy"
-              className="mt-6 block aspect-[4/5] w-full object-cover object-[50%_62%] md:hidden"
+              className="mt-6 block aspect-[4/5] w-full object-cover object-[50%_78%] md:hidden"
             />
             <p className="mt-6 max-w-[56ch] text-[19px] leading-relaxed">
               I spent two and a half years at Booky building the React web app and React Native mobile app for a food and
