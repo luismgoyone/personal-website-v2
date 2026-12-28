@@ -1,22 +1,18 @@
 [
   {
-    "title": "Overruns Store",
-    "description": "Mobile-first storefront for an overrun-apparel brand. Sizes and stock, PayMongo checkout (GCash, Maya, cards), signed webhooks, order emails and an owner admin. Next.js 16, Supabase, Vercel.",
+    "title": "Job Tracker",
+    "description": "Private dashboard for every job I apply to: one Google Sheet, status board, saved postings, and Claude skills that track and apply for me.",
     "tech": [
-      "ecommerce",
+      "claude-code",
+      "dashboard",
+      "google-sheets",
+      "job-search",
+      "next-auth",
       "nextjs",
-      "paymongo",
-      "philippines",
-      "postgresql",
-      "react",
-      "resend",
-      "supabase",
-      "tailwindcss",
-      "typescript",
-      "vercel"
+      "typescript"
     ],
-    "url": "https://shop.luisgoyone.com",
-    "repo": "https://github.com/luismgoyone/overruns-store",
+    "url": "https://jobs.luisgoyone.com",
+    "repo": "https://github.com/luismgoyone/job-tracker",
     "year": 2026,
     "featured": false
   },
