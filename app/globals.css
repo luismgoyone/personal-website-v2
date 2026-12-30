@@ -21,35 +21,35 @@
 }
 
 :root {
-  /* Taken from the two photos: the teal-grey of the window bars and the house's columns, on a cool white */
-  --background: #eef1f0;
-  --foreground: #1a1d1f; /* headings and running text */
-  --body: #23282a;
-  --muted: #4a5754; /* secondary notes */
-  --faint: #56625f;
-  --line: #d2dad7; /* form fields and code blocks only */
-  --hairline: #e1e7e5;
-  --surface: #e1e7e5; /* one tone step off the ground */
-  --chip: #d9e1de;
-  --accent: #36615b; /* the window bars' teal-grey, deepened: the action, links on hover */
-  --tree: #9aa8a4;
-  --stage: #1a1d1f; /* the fixed half's field */
+  /* Navy on a cool white; the greys carry a slight blue tint to match */
+  --background: #eef1f5;
+  --foreground: #1a1d23; /* headings and running text */
+  --body: #23272f;
+  --muted: #4a5364; /* secondary notes */
+  --faint: #565f70;
+  --line: #d1d8e3; /* form fields and code blocks only */
+  --hairline: #e0e5ed;
+  --surface: #e0e5ed; /* one tone step off the ground */
+  --chip: #d8dfe9;
+  --accent: #1f3a63; /* navy: the action, links on hover */
+  --tree: #98a3b5;
+  --stage: #1a1d23; /* the fixed half's field */
   --stage-ink: #e6eaee;
 }
 
 .dark {
-  --background: #111615;
-  --foreground: #e7ecea;
-  --body: #d1d9d6;
-  --muted: #a2aeab;
-  --faint: #94a19d;
-  --line: #2b3533;
-  --hairline: #1c2422;
-  --surface: #1a2120;
-  --chip: #1f2826;
-  --accent: #a7c7bf;
-  --tree: #4c5956;
-  --stage: #0b0f0e;
+  --background: #10141b;
+  --foreground: #e6eaf1;
+  --body: #d0d6e0;
+  --muted: #a1abbb;
+  --faint: #929dae;
+  --line: #29323f;
+  --hairline: #1b222c;
+  --surface: #19202a;
+  --chip: #1e2631;
+  --accent: #a9c1e6;
+  --tree: #4a5567;
+  --stage: #0a0e14;
   --stage-ink: #e6eaee;
 }
 
@@ -83,7 +83,7 @@
   @apply text-[14px] leading-relaxed text-muted;
 }
 
-/* The one button: square, flat, the ridge blue */
+/* The one button: square, flat, navy */
 @utility btn {
   @apply inline-flex min-h-12 items-center bg-accent px-6 text-[16px] font-medium text-background transition-[transform,background-color] duration-150 hover:bg-foreground active:scale-[0.97];
 }
